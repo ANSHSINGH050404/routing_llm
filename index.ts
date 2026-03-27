@@ -1,11 +1,8 @@
+import { LLMFactory } from "./src/llm/Provide";
 import { MemoryManager } from "./src/memory";
 
 
-
-const memory = new MemoryManager();
-
-const res=memory.logSession("user", "Hello, world!")
-
-console.log(res);
+const chat = await LLMFactory.chat("gemini", "what is 2-2", "");
 
 
+console.log(chat)
