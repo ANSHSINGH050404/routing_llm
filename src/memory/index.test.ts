@@ -6,7 +6,9 @@ import { join } from "path";
 describe("MemoryManager", () => {
   let memory: MemoryManager;
 
-  beforeEach(() => {
+  beforeEach(async () => {
+    await write("./MEMORY.md", "");
+    await write("./memory/heartbeat-state.json", "");
     memory = new MemoryManager();
   });
 
@@ -25,6 +27,7 @@ describe("MemoryManager", () => {
   });
 
   test("getMasterContext returns empty string when no master file", async () => {
+    await write("./MEMORY.md", "");
     const context = await memory.getMasterContext();
     expect(context).toBe("");
   });
