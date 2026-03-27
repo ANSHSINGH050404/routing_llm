@@ -1,1 +1,6 @@
-console.log("Hello via Bun!");
+import { MemoryManager } from "./src/memory";
+
+
+
+const memory = new MemoryManager();
+
